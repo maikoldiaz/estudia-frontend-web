@@ -45,3 +45,7 @@ Abre `cafe-granos.html` y su consola. **Antes de pulsar Enter, cada quien dice s
 6. **Cambio de entrada:** cambia un dato en `app.js`, predice qué cambiará, guarda y recarga.
 
 Si no aparece nada: F12 → Console. Si dice `null`, revisa que el `id` de tu HTML sea `lista` y que el script tenga `defer`.
+
+## Solución de referencia
+
+- [`solucion/cafe-granos-revisado.html`](solucion/cafe-granos-revisado.html) con [`cafe-granos-revisado.js`](solucion/cafe-granos-revisado.js): la tienda de café en grano ya resuelta. Cuando el filtro no deja ningún café, la página dice qué pasó y qué puede hacer la persona. Ábrela, repite los tres pasos de la práctica en la consola y compara con lo que tú hiciste. Antes de copiar nada, lee los comentarios del JS: cada bloque dice qué hace.
