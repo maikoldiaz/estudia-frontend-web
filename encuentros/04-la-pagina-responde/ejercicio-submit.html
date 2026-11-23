@@ -5,34 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Con y sin preventDefault</title>
   <link rel="stylesheet" href="ejercicio.css">
-  <style> iframe { height: 300px; } </style>
+  <style>
+    textarea { width: 100%; min-height: 150px; font: 15px/1.45 Consolas, "DejaVu Sans Mono", monospace; padding: 10px 14px; border: 2px solid #16181d; border-radius: 8px; background: #fff; resize: vertical; tab-size: 2; }
+    label { display: block; font-weight: bold; margin: 8px 0 4px; }
+    input[type="text"] { font: inherit; padding: 8px; width: 100%; max-width: 340px; border: 2px solid #16181d; border-radius: 8px; }
+    ol.pasos { padding-left: 22px; } ol.pasos li { margin: 6px 0; }
+    .estado { min-height: 1.6em; font-weight: bold; }
+    .estado.malo { color: #cb318e; } .estado.bueno { color: #3d6300; }
+    .medidor { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 12px; }
+    .medidor div { border: 2px solid #16181d; border-radius: 8px; padding: 8px 12px; background: #fff; }
+    .medidor span { display: block; font-size: 13px; color: #5b6170; }
+    .medidor b { font-size: 1.3rem; overflow-wrap: anywhere; }
+  </style>
 </head>
 <body>
   <header><b>Con y sin preventDefault</b><a href="./">Material del encuentro</a></header>
   <main>
-    <h1>¿Quién manda cuando envías un formulario?</h1>
-    <p class="lead">Los dos formularios tienen el mismo listener de <code>submit</code>, que anota el nombre. Solo cambia una línea. <span class="predict">Antes de pulsar «Reservar» en cada uno, predice qué verás en «Anotados».</span></p>
+    <h1>Tu turno: quita preventDefault y mira qué pasa</h1>
+    <p class="lead">El recuadro tiene el listener de <code>submit</code> del formulario de abajo. Vas a comentar una línea y a ver qué hace el navegador cuando ya nadie lo detiene.</p>
+
     <div class="grid">
       <section class="card">
-        <h2><span class="tag bad">Sin preventDefault</span></h2>
-        <pre>formulario.addEventListener("submit", (evento) =&gt; {
-  anotados.push(nombre);
-  pintar();
-});</pre>
-        <iframe src="mini-submit.html?modo=sin" title="Formulario sin preventDefault"></iframe>
+        <h2>Paso a paso</h2>
+        <ol class="pasos">
+          <li>Con el nombre <code>Laura</code>, pulsa <b>Reservar</b>. Mira «Anotados», las cargas y la barra de direcciones del navegador.</li>
+          <li>En el recuadro, escribe <code>//</code> al comienzo de la línea <code>evento.preventDefault();</code> y pulsa <b>Aplicar mi cambio</b>.</li>
+          <li><span class="predict">Antes de pulsar, di qué esperas.</span> Pulsa <b>Reservar</b> otra vez. ¿Qué pasó con «Anotados»? ¿Cuántas cargas marca ahora? ¿Qué apareció en la barra, después del nombre de la página?</li>
+          <li>Borra las <code>//</code>, aplica de nuevo y repite el envío.</li>
+        </ol>
+        <p class="predict">Checkpoint: sin la línea, «Anotados: nadie», más cargas y <code>?nombre=Laura</code> en la barra.</p>
       </section>
+
       <section class="card">
-        <h2><span class="tag good">Con preventDefault</span></h2>
-        <pre>formulario.addEventListener("submit", (evento) =&gt; {
-  evento.preventDefault();
-  anotados.push(nombre);
-  pintar();
-});</pre>
-        <iframe src="mini-submit.html?modo=con" title="Formulario con preventDefault"></iframe>
+        <h2>El listener</h2>
+        <textarea id="codigo" spellcheck="false" aria-label="Código del listener"></textarea>
+        <p><button type="button" id="aplicar">Aplicar mi cambio</button> <button type="button" id="reiniciar">Volver al inicio</button></p>
+        <p class="estado" id="estado" role="status" aria-live="polite"></p>
       </section>
     </div>
+
     <section class="card">
-      <h2>Después de probar los dos</h2>
+      <h2>El formulario</h2>
+      <form id="formulario" action="ejercicio-submit.html" method="get">
+        <label for="campo">Nombre</label>
+        <input id="campo" name="nombre" type="text" value="Laura" autocomplete="off">
+        <button type="submit">Reservar</button>
+      </form>
+      <div class="medidor">
+        <div><span>Anotados</span><b id="anotados">nadie</b></div>
+        <div><span>Cargas de esta página</span><b id="cargas"></b></div>
+        <div><span>Dirección</span><b id="direccion"></b></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Después de probar</h2>
       <button type="button" id="ver">Ver la explicación</button>
       <div class="after" hidden>
         <p><b>Sin preventDefault</b>, el navegador hace lo que hace siempre con un formulario: lo envía a la dirección de la página (mira el <code>?nombre=Laura</code>) y la <b>vuelve a cargar</b>. Lo que JavaScript anotó se pierde y el contador de cargas sube.</p>
@@ -42,9 +69,51 @@
     </section>
   </main>
   <script>
+    const INICIO = `formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  anotados.push(campo.value.trim() || "(vacío)");
+  pintar();
+});`;
+    const CLAVE = "ejercicio-submit";
+    const codigo = document.getElementById("codigo");
+    const estado = document.getElementById("estado");
+    const decir = (texto, tipo) => { estado.textContent = texto; estado.className = "estado " + (tipo || ""); };
+    const leer = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+    const guardar = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
+
+    // The code is kept between loads: the browser reloads this page when the listener does not stop the send.
+    const cargas = Number(leer(CLAVE + "-cargas") || 0) + 1;
+    guardar(CLAVE + "-cargas", cargas);
+    document.getElementById("cargas").textContent = cargas;
+    document.getElementById("direccion").textContent = location.pathname.split("/").pop() + (location.search || "");
+    codigo.value = leer(CLAVE + "-codigo") || INICIO;
+
+    const anotados = [];
+    const pintar = () => { document.getElementById("anotados").textContent = anotados.join(", "); };
+
+    const aplicar = () => {
+      const texto = codigo.value;
+      guardar(CLAVE + "-codigo", texto);
+      const viejo = document.getElementById("formulario");
+      const nuevo = viejo.cloneNode(true);
+      viejo.replaceWith(nuevo);
+      try {
+        new Function("formulario", "campo", "anotados", "pintar", texto)(nuevo, document.getElementById("campo"), anotados, pintar);
+        const conLinea = /^\s*evento\.preventDefault\(\);/m.test(texto);
+        decir(conLinea ? "Aplicado: con preventDefault." : "Aplicado: sin preventDefault. Pulsa Reservar.", conLinea ? "bueno" : "malo");
+      } catch (error) {
+        decir("Tu código tiene un problema: " + error.message, "malo");
+      }
+    };
+    document.getElementById("aplicar").addEventListener("click", aplicar);
+    document.getElementById("reiniciar").addEventListener("click", () => {
+      guardar(CLAVE + "-codigo", ""); guardar(CLAVE + "-cargas", 0);
+      location.href = location.pathname;
+    });
     document.getElementById("ver").addEventListener("click", () => {
       document.querySelectorAll(".after").forEach((p) => { p.hidden = false; });
     });
+    aplicar();   // the listener of the saved (or initial) code is ready from the first load
   </script>
 </body>
 </html>

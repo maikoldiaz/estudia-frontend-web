@@ -5,20 +5,30 @@
 | Archivo | Qué es |
 |---|---|
 | [`cafe-reservas.html`](cafe-reservas.html) | Café La Ladera con filtros, botones «Reservar» y un formulario que responde. Prueba un caso vacío, uno válido y uno repetido |
-| [`ejercicio-submit.html`](ejercicio-submit.html) | El mismo formulario con y sin `preventDefault` |
-| [`ejercicio-delegacion.html`](ejercicio-delegacion.html) | Un listener por botón o uno en el contenedor: ¿quién escucha a la preparación nueva? |
-| [`cafe-repetido.html`](cafe-repetido.html) | La carta que reserva de más: filtra dos veces y luego reserva una sola vez |
+| [`completa-listener.html`](completa-listener.html) | Tres huecos en el listener de `submit`: complétalos y comprueba que funciona |
+| [`ejercicio-submit.html`](ejercicio-submit.html) | Comenta `evento.preventDefault();` y mira qué hace el navegador |
+| [`ejercicio-delegacion.html`](ejercicio-delegacion.html) | Agrega la Chemex y mira cuál lista reacciona: un listener por botón o uno en el contenedor |
+| [`cafe-repetido.html`](cafe-repetido.html) | La carta que reserva de más: filtra dos veces, reserva una vez y cuenta los listeners en la consola |
 | [`biblioteca-apartar.html`](biblioteca-apartar.html) | Práctica: Biblioteca de la Junta · aparta un libro |
 | [`mi-app/`](mi-app/) | Plantilla para tu página: el formulario (`cambios-index.txt`), el bloque de eventos (`eventos.js`) y el reto de filtros (`filtros.js`) |
 
+## Pruébalo tú mismo
+
+1. **Tres casos** en `cafe-reservas.html`: vacío, válido (Laura, V60, 2 tazas) y repetido (Ana pide 1 más). Antes de cada «Reservar», di qué esperas ver y copia el mensaje que salió.
+2. **Completa el listener** en `completa-listener.html`: reemplaza los tres `___`, pulsa «Aplicar mi código» y comprueba el caso vacío y Laura.
+3. **Sin preventDefault** en `ejercicio-submit.html`: escribe `//` delante de `evento.preventDefault();`, aplica y mira «Anotados», las cargas y el `?nombre=` de la barra.
+4. **La Chemex** en `ejercicio-delegacion.html`: agrégala en las dos columnas y comprueba cuál responde.
+5. **La carta que reserva de más** en `cafe-repetido.html`: pulsa «Con reserva», luego «Todas», reserva una vez a nombre de Laura y en la consola (F12) escribe `getEventListeners(formulario).submit.length`. En Firefox: Inspector → botón «event» junto al formulario.
+6. **Un mensaje que no engaña:** reescribe «Error: dato inválido» para el caso del nombre vacío: 1) identifica qué pasó, 2) escribe qué hacer, 3) únelos en una frase que diga que no se anotó y pida escribir el nombre. Un buen mensaje dice qué pasó, qué hacer, se entiende sin el color, devuelve el cursor al campo y, sin servidor, nunca dice «enviado».
+
 ## Práctica: aparta un libro
 
-Abre `biblioteca-apartar.html`. Recarguen una vez antes del primer caso; entre casos no recarguen. **Antes de pulsar «Apartar», cada quien dice qué espera ver.**
+Abre `biblioteca-apartar.html`. El caso vacío se prueba primero, todos juntos, con la página recargada (F5); entre casos no recarguen. **Antes de pulsar «Apartar», cada quien dice qué espera ver.**
 
-1. **Vacío:** pulsen «Apartar» sin nombre. ¿Sabe la persona qué corregir? ¿Dónde quedó el cursor?
+1. **Vacío (ya probado):** pulsaron «Apartar» sin nombre. Escriban el mensaje que debería salir: qué pasó y qué hacer.
 2. **Válido:** aparten «Noches en el Picacho». Lean el mensaje completo. ¿Es verdad lo que dice?
 3. **Repetido:** sin recargar, aparten otra vez el mismo libro con otro nombre. ¿Qué debería pasar? ¿Qué pasó?
-4. **Mensajes:** para cada caso que falló, escriban el mensaje que debería salir: qué pasó y qué hacer.
+4. **Mensajes:** para el válido y el repetido, escriban el mensaje que debería salir: qué pasó y qué hacer.
 
 | Caso | Entrada | Esperado | Observado | Mensaje que debería salir |
 |---|---|---|---|---|

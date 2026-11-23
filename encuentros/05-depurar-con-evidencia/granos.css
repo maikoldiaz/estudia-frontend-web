@@ -1,0 +1,90 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 60rem;
+  margin: 0 auto;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #222;
+}
+
+header {
+  background: #4a2c1d;
+  color: #fff;
+  padding: 1rem;
+}
+
+main {
+  padding: 0 1rem;
+}
+
+#granos {
+  display: grid;
+  gap: 1rem;
+}
+
+.bolsa {
+  padding: 1rem;
+  border: 2px solid #4a2c1d;
+}
+
+.bolsa h3 {
+  margin: 0 0 0.25rem;
+}
+
+.estado {
+  font-weight: bold;
+}
+
+.agotada {
+  border-color: #bbb;
+  color: #666;
+}
+
+footer {
+  border-top: 1px solid #ccc;
+  padding: 1rem;
+  color: #555;
+}
+
+@media (min-width: 40rem) {
+  #granos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 58rem) {
+  #granos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Filtro por tueste */
+.filtro {
+  max-width: 30rem;
+  margin-bottom: 1rem;
+}
+
+.filtro label,
+.filtro select {
+  display: block;
+  width: 100%;
+  font: inherit;
+}
+
+.filtro select {
+  margin-top: 0.25rem;
+  padding: 0.4rem;
+}
+
+.vacio {
+  grid-column: 1 / -1;
+  padding: 1rem;
+  border: 2px dashed #999;
+  color: #555;
+}

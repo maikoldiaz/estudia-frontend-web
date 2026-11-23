@@ -8,19 +8,31 @@
   <style>
     .botones { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
     .nuevo { border-style: dashed; }
+    ol.pasos { padding-left: 22px; } ol.pasos li { margin: 6px 0; }
   </style>
 </head>
 <body>
   <header><b>Un listener por botón o uno en el contenedor</b><a href="./">Material del encuentro</a></header>
   <main>
     <h1>¿Quién escucha a la preparación nueva?</h1>
-    <p class="lead">Las dos cartas se ven iguales. A la izquierda, cada botón tiene su propio listener. A la derecha, hay uno solo en el contenedor. <span class="predict">Pulsa «Agregar Chemex» en las dos y, antes de pulsar «Reservar Chemex», predice cuál responde.</span></p>
+    <p class="lead">Las dos cartas se ven iguales. A la izquierda, cada botón tiene su propio listener. A la derecha, hay uno solo en el contenedor.</p>
+    <section class="card">
+      <h2>Tu turno: agrega la Chemex</h2>
+      <ol class="pasos">
+        <li>Pulsa <b>Agregar Chemex</b> en las dos columnas. Aparece un botón nuevo en cada una.</li>
+        <li><span class="predict">Antes de pulsar, di cuál de las dos va a responder.</span></li>
+        <li>Pulsa <b>Reservar Chemex</b> en la columna de la izquierda y luego en la de la derecha.</li>
+        <li>Mira el texto que sale debajo de cada columna. ¿Cuál lista reaccionó?</li>
+      </ol>
+      <p class="predict">Checkpoint: a la derecha aparece «Respondió: elegiste Chemex.»; a la izquierda permanece el aviso «Apareció Chemex…».</p>
+    </section>
     <div class="grid">
       <section class="card">
         <h2><span class="tag bad">Un listener por botón</span></h2>
-        <pre>document.querySelectorAll(".reservar")
+        <pre>const elegirA = elegir(logA);   // escribe en el texto de esta columna
+cartaA.querySelectorAll(".reservar")
   .forEach((boton) =&gt; {
-    boton.addEventListener("click", elegir);
+    boton.addEventListener("click", () =&gt; elegirA(boton));
   });</pre>
         <div class="botones" id="cartaA"></div>
         <button type="button" class="nuevo" data-agregar="A">Agregar Chemex (preparación nueva)</button>
@@ -29,10 +41,11 @@
       </section>
       <section class="card">
         <h2><span class="tag good">Uno en el contenedor</span></h2>
-        <pre>carta.addEventListener("click", (evento) =&gt; {
+        <pre>const elegirB = elegir(logB);   // escribe en el texto de esta columna
+cartaB.addEventListener("click", (evento) =&gt; {
   const boton = evento.target.closest(".reservar");
   if (!boton) return;
-  elegir(boton);
+  elegirB(boton);
 });</pre>
         <div class="botones" id="cartaB"></div>
         <button type="button" class="nuevo" data-agregar="B">Agregar Chemex (preparación nueva)</button>

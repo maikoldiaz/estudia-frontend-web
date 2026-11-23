@@ -1,0 +1,9 @@
+/* Colores del mensaje para el modo claro */
+#mensaje,
+#mensaje.error,
+#mensaje.ok,
+#mensaje.info {
+  background: #fff;
+  color: #fff;
+  border-left: 0;
+}

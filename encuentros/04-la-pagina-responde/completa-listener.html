@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Completa el listener</title>
+  <link rel="stylesheet" href="ejercicio.css">
+  <style>
+    textarea { width: 100%; min-height: 250px; font: 15px/1.45 Consolas, "DejaVu Sans Mono", monospace; padding: 10px 14px; border: 2px solid #16181d; border-radius: 8px; background: #fff; resize: vertical; tab-size: 2; }
+    label { display: block; font-weight: bold; margin: 8px 0 4px; }
+    input[type="text"] { font: inherit; padding: 8px; width: 100%; max-width: 340px; border: 2px solid #16181d; border-radius: 8px; }
+    input[aria-invalid="true"] { border-color: #cb318e; }
+    ol.pasos { padding-left: 22px; } ol.pasos li { margin: 6px 0; }
+    .estado { min-height: 1.6em; font-weight: bold; }
+    .estado.malo { color: #cb318e; } .estado.bueno { color: #3d6300; }
+    .small { color: #5b6170; font-size: 14px; }
+    details { margin: 8px 0; } summary { cursor: pointer; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header><b>Completa el listener</b><a href="./">Material del encuentro</a></header>
+  <main>
+    <h1>Tu turno: completa el listener de submit</h1>
+    <p class="lead">El código de abajo tiene <b>tres huecos</b> (<code>___</code>). Complétalos, aplícalo y comprueba que el formulario funciona.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Paso a paso</h2>
+        <ol class="pasos">
+          <li>Reemplaza cada <code>___</code> del recuadro: el evento del envío, la línea que evita que el navegador recargue y lo que detiene la función si el nombre está vacío.</li>
+          <li>Pulsa <b>Aplicar mi código</b>.</li>
+          <li>Con el nombre vacío pulsa <b>Reservar</b>: debe salir «No se anotó…» y la lista no cambia.</li>
+          <li>Escribe <code>Laura</code> y pulsa <b>Reservar</b>: Laura aparece en «Anotados» y el número de «Cargas» queda igual que antes de pulsar.</li>
+        </ol>
+        <p class="predict">Checkpoint: «Anotados: Laura» y «Cargas» sin cambiar entre antes y después de pulsar «Reservar». Si la página parpadea, Laura no queda y las cargas suben, revisa el segundo hueco.</p>
+        <details><summary>Pista</summary>
+          <p>Hueco 1: el evento que ocurre cuando se envía el formulario (también con Enter). Hueco 2: el método del <code>evento</code> que dice «de esto me encargo yo». Hueco 3: la palabra que termina la función ahí.</p>
+        </details>
+        <details><summary>Respuesta</summary>
+          <p>Hueco 1: <code>submit</code> · hueco 2: <code>preventDefault</code> · hueco 3: <code>return</code></p>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Tu código</h2>
+        <textarea id="codigo" spellcheck="false" aria-label="Código del listener"></textarea>
+        <p><button type="button" id="aplicar">Aplicar mi código</button> <button type="button" id="reiniciar">Volver al inicio</button></p>
+        <p class="estado" id="estado" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>El formulario</h2>
+      <form id="formulario" action="completa-listener.html" method="get">
+        <label for="campo">Nombre</label>
+        <input id="campo" name="nombre" type="text" autocomplete="off">
+        <button type="submit">Reservar</button>
+      </form>
+      <p class="out" id="aviso" role="status" aria-live="polite">Primero aplica tu código.</p>
+      <p><b>Anotados:</b> <span id="anotados">nadie</span></p>
+      <p class="small">Cargas: <b id="cargas"></b> · Dirección: <span id="direccion"></span></p>
+    </section>
+  </main>
+  <script>
+    const INICIO = `formulario.addEventListener("___", (evento) => {
+  evento.___();
+  const nombre = campo.value.trim();
+  if (nombre === "") {
+    aviso.textContent = "No se anotó: escribe tu nombre.";
+    ___;
+  }
+  anotados.push(nombre);
+  pintar();
+  aviso.textContent = "Listo: " + nombre + " quedó en la lista de esta página.";
+});`;
+    const CLAVE = "completa-listener";
+    const codigo = document.getElementById("codigo");
+    const estado = document.getElementById("estado");
+    const decir = (texto, tipo) => { estado.textContent = texto; estado.className = "estado " + (tipo || ""); };
+    const leer = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+    const guardar = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
+
+    // Count page loads, so a wrong listener that lets the browser reload the page is visible.
+    const cargas = Number(leer(CLAVE + "-cargas") || 0) + 1;
+    guardar(CLAVE + "-cargas", cargas);
+    document.getElementById("cargas").textContent = cargas;
+    document.getElementById("direccion").textContent = location.pathname.split("/").pop() + location.search;
+    codigo.value = leer(CLAVE + "-codigo") || INICIO;
+
+    // An error inside the listener happens when the form is sent, and the page may reload right after: keep it to show it.
+    window.addEventListener("error", (e) => guardar(CLAVE + "-error", e.message));
+    const ultimoError = leer(CLAVE + "-error");
+    if (ultimoError) { decir("Al enviar, tu código falló: " + ultimoError + ". Revisa lo que escribiste en los huecos.", "malo"); guardar(CLAVE + "-error", ""); }
+
+    const anotados = [];
+    const pintar = () => { document.getElementById("anotados").textContent = anotados.length ? anotados.join(", ") : "nadie"; };
+
+    document.getElementById("aplicar").addEventListener("click", () => {
+      const texto = codigo.value;
+      guardar(CLAVE + "-codigo", texto);
+      const huecos = (texto.match(/___/g) || []).length;
+      if (huecos > 0) { decir(`Todavía quedan ${huecos} ${huecos === 1 ? "hueco" : "huecos"} (___) por completar.`, "malo"); return; }
+      // A copy of the form has no listeners, so applying twice never adds a second one.
+      const viejo = document.getElementById("formulario");
+      const nuevo = viejo.cloneNode(true);
+      viejo.replaceWith(nuevo);
+      const campo = document.getElementById("campo");
+      const aviso = document.getElementById("aviso");
+      try {
+        new Function("formulario", "campo", "aviso", "anotados", "pintar", texto)(nuevo, campo, aviso, anotados, pintar);
+        aviso.textContent = "Código aplicado. Ahora prueba el formulario.";
+        decir("Código aplicado.", "bueno");
+      } catch (error) {
+        decir("Tu código tiene un problema: " + error.message, "malo");
+      }
+    });
+    document.getElementById("reiniciar").addEventListener("click", () => {
+      guardar(CLAVE + "-codigo", ""); guardar(CLAVE + "-cargas", 0);
+      location.href = location.pathname;
+    });
+  </script>
+</body>
+</html>
