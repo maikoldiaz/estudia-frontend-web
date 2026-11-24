@@ -9,7 +9,7 @@
 | [`ejercicio-submit.html`](ejercicio-submit.html) | Comenta `evento.preventDefault();` y mira qué hace el navegador |
 | [`ejercicio-delegacion.html`](ejercicio-delegacion.html) | Agrega la Chemex y mira cuál lista reacciona: un listener por botón o uno en el contenedor |
 | [`cafe-repetido.html`](cafe-repetido.html) | La carta que reserva de más: filtra dos veces, reserva una vez y cuenta los listeners en la consola |
-| [`biblioteca-apartar.html`](biblioteca-apartar.html) | Práctica: Biblioteca de la Junta · aparta un libro |
+| [`cata-apartar.html`](cata-apartar.html) | Práctica: Café La Ladera · aparta una cata del fin de semana |
 | [`mi-app/`](mi-app/) | Plantilla para tu página: el formulario (`cambios-index.txt`), el bloque de eventos (`eventos.js`) y el reto de filtros (`filtros.js`) |
 
 ## Pruébalo tú mismo
@@ -21,22 +21,22 @@
 5. **La carta que reserva de más** en `cafe-repetido.html`: pulsa «Con reserva», luego «Todas», reserva una vez a nombre de Laura y en la consola (F12) escribe `getEventListeners(formulario).submit.length`. En Firefox: Inspector → botón «event» junto al formulario.
 6. **Un mensaje que no engaña:** reescribe «Error: dato inválido» para el caso del nombre vacío: 1) identifica qué pasó, 2) escribe qué hacer, 3) únelos en una frase que diga que no se anotó y pida escribir el nombre. Un buen mensaje dice qué pasó, qué hacer, se entiende sin el color, devuelve el cursor al campo y, sin servidor, nunca dice «enviado».
 
-## Práctica: aparta un libro
+## Práctica: aparta una cata
 
-Abre `biblioteca-apartar.html`. El caso vacío se prueba primero, todos juntos, con la página recargada (F5); entre casos no recarguen. **Antes de pulsar «Apartar», cada quien dice qué espera ver.**
+Abre `cata-apartar.html`. El caso vacío se prueba primero, todos juntos, con la página recargada (F5); entre casos no recarguen. **Antes de pulsar «Apartar», cada quien dice qué espera ver.**
 
 1. **Vacío (ya probado):** pulsaron «Apartar» sin nombre. Escriban el mensaje que debería salir: qué pasó y qué hacer.
-2. **Válido:** aparten «Noches en el Picacho». Lean el mensaje completo. ¿Es verdad lo que dice?
-3. **Repetido:** sin recargar, aparten otra vez el mismo libro con otro nombre. ¿Qué debería pasar? ¿Qué pasó?
+2. **Válido:** aparten «Cafés de Urrao» a nombre de alguien de la sala. Lean el mensaje completo. ¿Es verdad lo que dice?
+3. **Repetido:** sin recargar, aparten otra vez la misma cata con otro nombre. ¿Qué debería pasar? ¿Qué pasó?
 4. **Mensajes:** para el válido y el repetido, escriban el mensaje que debería salir: qué pasó y qué hacer.
 
 | Caso | Entrada | Esperado | Observado | Mensaje que debería salir |
 |---|---|---|---|---|
 | Vacío | nombre en blanco | | | |
-| Válido | un nombre y un libro disponible | | | |
-| Repetido | el mismo libro otra vez | | | |
+| Válido | un nombre y una cata disponible | | | |
+| Repetido | la misma cata otra vez | | | |
 
-**Reto:** F12 → **Sources** → `biblioteca-apartar.js`. Encuentren la línea que escribe el mensaje del caso válido y la condición que falta para el caso repetido.
+**Reto:** F12 → **Sources** → `cata-apartar.js`. Encuentren la línea que escribe el mensaje del caso válido y la condición que falta para el caso repetido.
 
 ## Tu página
 

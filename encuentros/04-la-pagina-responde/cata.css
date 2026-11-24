@@ -14,7 +14,7 @@ body {
 }
 
 header {
-  background: #2a6f4e;
+  background: #4a2c1d;
   color: #fff;
   padding: 1rem;
 }
@@ -23,17 +23,17 @@ main {
   padding: 0 1rem;
 }
 
-#libros {
+#catas {
   display: grid;
   gap: 1rem;
 }
 
-.libro {
+.cata {
   padding: 1rem;
-  border: 2px solid #2a6f4e;
+  border: 2px solid #4a2c1d;
 }
 
-.libro h3 {
+.cata h3 {
   margin: 0 0 0.25rem;
 }
 
@@ -41,7 +41,7 @@ main {
   font-weight: bold;
 }
 
-.prestado {
+.ocupada {
   border-color: #bbb;
   color: #666;
 }
@@ -53,13 +53,13 @@ footer {
 }
 
 @media (min-width: 40rem) {
-  #libros {
+  #catas {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 58rem) {
-  #libros {
+  #catas {
     grid-template-columns: repeat(3, 1fr);
   }
 }
@@ -82,14 +82,14 @@ button {
   font: inherit;
   font-weight: bold;
   padding: 0.5rem 1rem;
-  border: 2px solid #2a6f4e;
+  border: 2px solid #4a2c1d;
   border-radius: 0.5rem;
   background: #fff;
-  color: #2a6f4e;
+  color: #4a2c1d;
   cursor: pointer;
 }
 
 #aviso {
   font-weight: bold;
-  color: #2a6f4e;
+  color: #4a2c1d;
 }
