@@ -15,6 +15,10 @@
     .estado.malo { color: #cb318e; } .estado.bueno { color: #3d6300; }
     .small { color: #5b6170; font-size: 14px; }
     details { margin: 8px 0; } summary { cursor: pointer; font-weight: bold; }
+    table.eventos { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 15px; }
+    table.eventos th, table.eventos td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid #e3e3e3; }
+    table.eventos th { background: #f4f4f6; }
+    table.eventos td:first-child { width: 34%; }
   </style>
 </head>
 <body>
@@ -59,6 +63,89 @@
       <p class="out" id="aviso" role="status" aria-live="polite">Primero aplica tu código.</p>
       <p><b>Anotados:</b> <span id="anotados">nadie</span></p>
       <p class="small">Cargas: <b id="cargas"></b> · Dirección: <span id="direccion"></span></p>
+    </section>
+
+    <section class="card" id="eventos">
+      <h2>¿Qué otros eventos puedo escuchar?</h2>
+      <p>El primer dato de <code>addEventListener("evento", ...)</code> es el nombre del evento, siempre en minúsculas y sin <code>on</code> delante: <code>"submit"</code>, no <code>"onsubmit"</code>. Estos son los más usados, agrupados por lo que los dispara.</p>
+
+      <details open><summary>Formularios</summary>
+        <table class="eventos">
+          <tr><th>Evento</th><th>Ocurre cuando…</th></tr>
+          <tr><td><code>submit</code></td><td>se envía el formulario (botón de tipo submit o Enter). Es el de este ejercicio.</td></tr>
+          <tr><td><code>input</code></td><td>cambia el valor de un campo, en cada tecla.</td></tr>
+          <tr><td><code>change</code></td><td>el campo cambió y el usuario terminó (sale del campo, elige en un <code>select</code>, marca una casilla).</td></tr>
+          <tr><td><code>reset</code></td><td>se reinicia el formulario.</td></tr>
+          <tr><td><code>invalid</code></td><td>un campo no cumple sus reglas (<code>required</code>, <code>min</code>…) al enviar.</td></tr>
+          <tr><td><code>select</code></td><td>se selecciona texto dentro de un campo.</td></tr>
+        </table>
+      </details>
+
+      <details><summary>Ratón y puntero</summary>
+        <table class="eventos">
+          <tr><th>Evento</th><th>Ocurre cuando…</th></tr>
+          <tr><td><code>click</code></td><td>se hace clic (o se toca en el celular).</td></tr>
+          <tr><td><code>dblclick</code></td><td>doble clic.</td></tr>
+          <tr><td><code>contextmenu</code></td><td>clic derecho.</td></tr>
+          <tr><td><code>mousedown</code> / <code>mouseup</code></td><td>se presiona / se suelta el botón del ratón.</td></tr>
+          <tr><td><code>mouseenter</code> / <code>mouseleave</code></td><td>el puntero entra / sale del elemento.</td></tr>
+          <tr><td><code>mouseover</code> / <code>mouseout</code></td><td>igual que los anteriores, pero también al pasar por sus hijos.</td></tr>
+          <tr><td><code>mousemove</code></td><td>el puntero se mueve encima del elemento.</td></tr>
+          <tr><td><code>wheel</code></td><td>se gira la rueda del ratón.</td></tr>
+          <tr><td><code>pointerdown</code> / <code>pointerup</code> / <code>pointermove</code></td><td>como los de ratón, pero sirven igual para ratón, dedo y lápiz.</td></tr>
+        </table>
+      </details>
+
+      <details><summary>Teclado</summary>
+        <table class="eventos">
+          <tr><th>Evento</th><th>Ocurre cuando…</th></tr>
+          <tr><td><code>keydown</code></td><td>se presiona una tecla (se repite si se deja presionada). <code>evento.key</code> dice cuál.</td></tr>
+          <tr><td><code>keyup</code></td><td>se suelta la tecla.</td></tr>
+        </table>
+        <p class="small"><code>keypress</code> todavía aparece en tutoriales, pero está en desuso: usa <code>keydown</code>.</p>
+      </details>
+
+      <details><summary>Foco</summary>
+        <table class="eventos">
+          <tr><th>Evento</th><th>Ocurre cuando…</th></tr>
+          <tr><td><code>focus</code> / <code>blur</code></td><td>el elemento recibe / pierde el foco (clic en el campo, tecla Tab).</td></tr>
+          <tr><td><code>focusin</code> / <code>focusout</code></td><td>igual, pero el evento sube a los padres (sirve para delegación).</td></tr>
+        </table>
+      </details>
+
+      <details><summary>Página y ventana</summary>
+        <table class="eventos">
+          <tr><th>Evento</th><th>Ocurre cuando…</th></tr>
+          <tr><td><code>DOMContentLoaded</code></td><td>el HTML terminó de leerse (en <code>document</code>). Es la excepción con mayúsculas.</td></tr>
+          <tr><td><code>load</code></td><td>la página y sus imágenes terminaron de cargar (en <code>window</code>).</td></tr>
+          <tr><td><code>beforeunload</code></td><td>el usuario va a salir o recargar la página.</td></tr>
+          <tr><td><code>resize</code></td><td>cambia el tamaño de la ventana.</td></tr>
+          <tr><td><code>scroll</code></td><td>se desplaza la página o un elemento.</td></tr>
+          <tr><td><code>hashchange</code></td><td>cambia la parte <code>#...</code> de la dirección.</td></tr>
+          <tr><td><code>online</code> / <code>offline</code></td><td>se recupera / se pierde la conexión.</td></tr>
+        </table>
+      </details>
+
+      <details><summary>Copiar, pegar y arrastrar</summary>
+        <table class="eventos">
+          <tr><th>Evento</th><th>Ocurre cuando…</th></tr>
+          <tr><td><code>copy</code> / <code>cut</code> / <code>paste</code></td><td>se copia / corta / pega.</td></tr>
+          <tr><td><code>dragstart</code> / <code>dragend</code></td><td>se empieza / termina de arrastrar un elemento.</td></tr>
+          <tr><td><code>dragover</code> / <code>drop</code></td><td>algo arrastrado pasa por encima / se suelta sobre el elemento.</td></tr>
+        </table>
+      </details>
+
+      <details><summary>Táctil, multimedia y animación</summary>
+        <table class="eventos">
+          <tr><th>Evento</th><th>Ocurre cuando…</th></tr>
+          <tr><td><code>touchstart</code> / <code>touchmove</code> / <code>touchend</code></td><td>un dedo toca / se mueve / se levanta de la pantalla.</td></tr>
+          <tr><td><code>play</code> / <code>pause</code> / <code>ended</code></td><td>un <code>video</code> o <code>audio</code> empieza / se pausa / termina.</td></tr>
+          <tr><td><code>timeupdate</code></td><td>avanza el tiempo de reproducción.</td></tr>
+          <tr><td><code>transitionend</code> / <code>animationend</code></td><td>termina una transición o animación de CSS.</td></tr>
+        </table>
+      </details>
+
+      <p class="small">Lista completa, con ejemplos de cada uno: <a href="https://www.w3schools.com/jsref/dom_obj_event.asp" target="_blank" rel="noopener">W3Schools · HTML DOM Events</a> (en inglés). Allí aparecen como <code>onclick</code>, <code>onsubmit</code>…: para <code>addEventListener</code> quítales el <code>on</code>.</p>
     </section>
   </main>
   <script>
