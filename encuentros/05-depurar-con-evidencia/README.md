@@ -114,3 +114,14 @@ El **autor** comparte pantalla. El **revisor** abre la bitácora y dicta; el aut
 3. «Aplica el cambio y repite la entrada.» ¿Pasa lo que dice el caso que confirma?
 
 El revisor cuenta lo que pudo repetir y lo que no. Después, el autor elige **una** observación, hace un ajuste y escribe qué cambió. Si la causa todavía no está comprobada, lo reconoce y acuerdan qué revisar después.
+
+## Solución de referencia
+
+En [`solucion/`](solucion/) está cada página de la práctica ya corregida. Cada una cambia **una sola condición**, la que señala la evidencia:
+
+- [`granos-ruta-revisada.html`](solucion/granos-ruta-revisada.html): el CSS se pedía en `estilos/granos.css`, una carpeta que no existe (Red: 404). Ahora apunta a `granos.css`.
+- [`granos-filtro-revisado.html`](solucion/granos-filtro-revisado.html): `tuesteElegido` se leía una sola vez, al cargar la página. Ahora se lee dentro de la función, en cada cambio del selector (Sources: con un breakpoint se ve el valor viejo).
+- [`granos-agotado-revisado.html`](solucion/granos-agotado-revisado.html): las tarjetas agotadas desaparecían por una regla `display: none` de `granos-agotado.css` (Elementos → Estilos). La página revisada ya no carga esa hoja.
+- [`granos-muestra-revisada.html`](solucion/granos-muestra-revisada.html): la consola decía `conteos is not defined`. La variable se llama `conteo`.
+
+Compara cada una con tu ficha: ¿tu causa es la misma? ¿Cambiaste una sola cosa? Si llegaste a otra corrección que también funciona, escribe en tu ficha por qué funciona.
