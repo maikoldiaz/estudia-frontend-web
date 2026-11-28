@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café La Ladera · Aparta una cata</title>
+  <link rel="stylesheet" href="cata.css">
+  <script src="cata-apartar-revisada.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Café La Ladera · Catas del fin de semana</h1>
+    <p>Una cata guiada en la barra para ti y tu grupo · Sábado y domingo</p>
+  </header>
+
+  <main>
+    <section id="apartar">
+      <h2>Aparta una cata</h2>
+      <p>Cada cata es para un solo grupo. La apartas aquí y la confirmas en la barra.</p>
+      <form id="form-apartar">
+        <label for="persona">Tu nombre</label>
+        <input id="persona" name="persona" type="text" autocomplete="off">
+        <label for="cata">Cata</label>
+        <select id="cata" name="cata"></select>
+        <button type="submit">Apartar</button>
+      </form>
+      <p id="aviso" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="apartadas-hoy">
+      <h2>Catas apartadas</h2>
+      <ul id="apartadas"></ul>
+    </section>
+
+    <section id="catalogo">
+      <h2>Catas de este fin de semana</h2>
+      <p id="conteo"></p>
+      <div id="catas"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Café La Ladera · Barrio Belén</p>
+  </footer>
+</body>
+</html>

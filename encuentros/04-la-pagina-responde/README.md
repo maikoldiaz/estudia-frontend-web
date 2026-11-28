@@ -47,3 +47,8 @@ Trabajas sobre tu carpeta `mi-proyecto`, con el `app.js` del encuentro 3.
 3. **Tres casos:** recarga y prueba los tres desde el principio. Escribe lo que esperabas y lo que pasó en el registro del final de `app.js`.
 
 Si no responde: F12 → Console. Si dice `null`, revisa que tu HTML tenga `id="formulario"`, `id="campo"` e `id="mensaje"`. Si la página parpadea y se borra lo agregado, falta `evento.preventDefault()`.
+
+## Solución de referencia
+
+- [`solucion/cata-apartar-revisada.html`](solucion/cata-apartar-revisada.html): la práctica de las catas resuelta. Valida antes de cambiar nada, revisa que la cata siga disponible y dice con palabras qué pasó y qué hacer en los tres casos. Prueba el vacío, el válido y el repetido, y compara cada mensaje con el que escribiste en tu tabla. En `cata-apartar-revisada.js`, la condición que faltaba está en el paso 6.
+- [`solucion/ejemplo-mi-proyecto/`](solucion/ejemplo-mi-proyecto/): la feria de Belén del encuentro 2, ahora con datos en `app.js`, filtros por categoría y un formulario que responde. Ábrela y prueba los tres casos: vacío, válido («Empanadas Doña Marta») y repetido (el mismo nombre en minúsculas). Luego elige «Artesanías» y anota un puesto de comida: ¿qué dice el mensaje? Al final de `app.js` está el registro de pruebas lleno. Sirve como guía, no como respuesta: tu página es tuya.
