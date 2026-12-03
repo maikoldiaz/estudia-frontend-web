@@ -1,0 +1,55 @@
+--- cafe-reservas.js
++++ cafe-ia-propuesta.js
+@@ -1,28 +1,31 @@
+-let reservas = [
+-  { nombre: "Ana", metodo: "Kyoto drip", tazas: 2 },
+-];
+-
+ const TAZAS_POR_DIA = 50;
+ const TAZAS_POR_PERSONA = 2;
++let reservas = []; // Se inicia vacío para que el usuario reserve.
+ const validar = (nombre, tazas) => {
+-  if (nombre === "") {
+-    return { campo: campoNombre, texto: "escribe tu nombre para anotar la reserva." };
+-  }
+-  if (!Number.isInteger(tazas) || tazas < 1 || tazas > TAZAS_POR_PERSONA) {
+-    return { campo: campoTazas, texto: `puedes reservar 1 o ${TAZAS_POR_PERSONA} tazas.` };
++  if (!nombre.trim()) return { campo: campoNombre, texto: "Escribe tu nombre." };
++  
++  const numTazas = Number(tazas);
++  if (!Number.isInteger(numTazas) || numTazas < 1 || numTazas > TAZAS_POR_PERSONA) {
++    return { campo: campoTazas, texto: `Selecciona entre 1 y ${TAZAS_POR_PERSONA} tazas.` };
+   }
+-  const yaTiene = tazasDe(nombre);
+-  if (yaTiene + tazas > TAZAS_POR_PERSONA) {
+-    const puede = TAZAS_POR_PERSONA - yaTiene;
+-    const queHacer = puede > 0 ? `Puedes pedir ${puede} más.` : "Si es para otra persona, escribe su nombre.";
+-    return {
+-      campo: puede > 0 ? campoTazas : campoNombre,
+-      texto: `${nombre} ya tiene ${yaTiene} ${palabraTazas(yaTiene)} reservadas hoy y el máximo es ${TAZAS_POR_PERSONA} por persona. ${queHacer}`,
+-    };
++
++  const yaReservado = reservas.find(r => r.nombre.toLowerCase() === nombre.toLowerCase());
++  if (yaReservado) {
++    const totalYa = yaReservado.tazas;
++    const maximoPersona = TAZAS_POR_PERSONA - totalYa;
++    
++    if (numTazas > maximoPersona) {
++      return { 
++        campo: numTazas <= maximoPersona ? campoTazas : campoNombre, // Lógica ajustada para UX
++        texto: `${nombre} ya tiene ${totalYa} tazas. Puedes añadir ${maximoPersona} más.` 
++      };
++    }
+   }
+-  const libres = TAZAS_POR_DIA - tazasHoy();
+-  if (tazas > libres) {
+-    return { campo: campoTazas, texto: `hoy solo ${libres === 1 ? "queda" : "quedan"} ${libres} ${palabraTazas(libres)} con reserva.` };
++
++  const libres = TAZAS_POR_DIA - reservas.reduce((s, r) => s + r.tazas, 0);
++  if (numTazas > libres) {
++    return { campo: campoTazas, texto: `Solo quedan ${libres} tazas hoy.` };
+   }
+-  return null;
++
++  return null; // Todo bien
+ };

@@ -1,0 +1,19 @@
+--- cafe-reservas.js
++++ sugerencia
+@@ -1,12 +1,9 @@
+ const pintar = (datos) => {
+   lista.replaceChildren();
+-  if (datos.length === 0) {
+-    const aviso = document.createElement("p");
+-    aviso.className = "vacio";
+-    aviso.textContent = "No hay preparaciones con ese filtro. Pulsa «Todas» para ver la carta completa.";
+-    lista.append(aviso);
++  if (!datos.length) {
++    lista.innerHTML = 'No hay preparaciones con ese filtro.<br><button onclick="filtros.querySelectorAll(\"button\")[0].click()">«Todas»</button>';
+     return;
+   }
+-  datos.forEach((producto) => lista.append(crearTarjeta(producto)));
++  datos.forEach(p => lista.append(crearTarjeta(p)));
+ };
+-  mostrar("ok", `${tazas} ${palabraTazas(tazas)} de ${metodo} a nombre de ${nombre}. Es un ensayo: quedó en esta página y no se envió al café.`);
++  mostrar("ok", `${Number(campoTazas.value)} ${palabraTazas(Number(campoTazas.value))} de ${campoMetodo.value} a nombre de ${campoNombre.value.trim()}.`);

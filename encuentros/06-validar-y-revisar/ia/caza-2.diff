@@ -1,0 +1,43 @@
+--- cafe-reservas.js
++++ sugerencia
+@@ -1,22 +1,28 @@
+ const validar = (nombre, tazas) => {
+-  if (nombre === "") {
+-    return { campo: campoNombre, texto: "escribe tu nombre para anotar la reserva." };
++  // Regla 1: Nombre vacío
++  if (!nombre.trim()) {
++    return { campo: campoNombre, texto: "Escribe tu nombre." };
+   }
+-  if (!Number.isInteger(tazas) || tazas < 1 || tazas > TAZAS_POR_PERSONA) {
+-    return { campo: campoTazas, texto: `puedes reservar 1 o ${TAZAS_POR_PERSONA} tazas.` };
++
++  // Regla 2: Tazas fuera de rango (0 o más que el máximo por persona)
++  if (tazas < 1 || tazas > TAZAS_POR_PERSONA) {
++    return { campo: campoTazas, texto: `Reserva entre 1 y ${TAZAS_POR_PERSONA} tazas.` };
+   }
++
++  // Regla 3: Límite de taza por persona (suma actual + nueva > máximo permitido)
+   const yaTiene = tazasDe(nombre);
+   if (yaTiene + tazas > TAZAS_POR_PERSONA) {
+-    const puede = TAZAS_POR_PERSONA - yaTiene;
+-    const queHacer = puede > 0 ? `Puedes pedir ${puede} más.` : "Si es para otra persona, escribe su nombre.";
+-    return {
+-      campo: puede > 0 ? campoTazas : campoNombre,
+-      texto: `${nombre} ya tiene ${yaTiene} ${palabraTazas(yaTiene)} reservadas hoy y el máximo es ${TAZAS_POR_PERSONA} por persona. ${queHacer}`,
++    return { 
++      campo: campoNombre, 
++      texto: `${nombre} tiene ${yaTiene} tazas reservadas. El máximo es ${TAZAS_POR_PERSONA}.` 
+     };
+   }
+-  const libres = TAZAS_POR_DIA - tazasHoy();
+-  if (tazas > libres) {
+-    return { campo: campoTazas, texto: `hoy solo ${libres === 1 ? "queda" : "quedan"} ${libres} ${palabraTazas(libres)} con reserva.` };
++
++  // Regla 4: Stock global del día agotado
++  if (tazas > (TAZAS_POR_DIA - tazasHoy())) {
++    return { campo: campoTazas, texto: `Solo quedan ${TAZAS_POR_DIA - tazasHoy()} tazas con reserva para hoy.` };
+   }
++
++  // Si todo está bien
+   return null;
+ };

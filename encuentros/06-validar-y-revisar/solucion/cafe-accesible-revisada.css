@@ -1,0 +1,13 @@
+/* Ajustes de esta página sobre cafe.css */
+.sub {
+  color: #f3e4cf;            /* claro sobre el fondo café: contraste mayor que 4.5:1 */
+}
+
+.nota {
+  color: #555;
+}
+
+#mensaje.ok {
+  background: #eaf4e4;
+  color: #2d5a12;
+}

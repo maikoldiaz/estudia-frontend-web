@@ -1,0 +1,22 @@
+header {
+  background: #4a2c1d;
+  color: #fff;
+  padding: 1rem;
+}
+
+.producto {
+  padding: 1rem
+  border: 2px solid #a0643c;
+  background: #fff;
+}
+
+.precio {
+  font-weight: bold;
+  colour: #7a3e1d;
+}
+
+#mensaje.error {
+  background: #fdecea;
+  color: #8c1d18;
+  border-left: 6px solid #b3261e;
+}

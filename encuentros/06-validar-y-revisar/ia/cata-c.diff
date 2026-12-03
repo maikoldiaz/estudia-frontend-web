@@ -1,0 +1,36 @@
+--- cata-sabado.js
++++ cata-ia-c.js
+@@ -54,20 +54,24 @@
+ 
+ // ===== 5. Validar: devuelve el problema, o null si todo está bien =====
+ const validar = (nombre, cupos) => {
+-  if (nombre === "") {
+-    return { campo: campoNombre, texto: "escribe tu nombre para apartar el cupo." };
+-  }
+-  if (!Number.isInteger(cupos) || cupos < 1 || cupos > CUPOS_POR_PERSONA) {
+-    return { campo: campoCupos, texto: `puedes apartar 1 o ${CUPOS_POR_PERSONA} cupos.` };
++  if (!nombre.trim()) return { campo: campoNombre, texto: "escribe tu nombre para apartar el cupo." };
++  
++  const maxPorPersona = CUPOS_POR_PERSONA;
++  const totalTomados = cuposDe(nombre);
++  const libres = CUPOS_TOTALES - cuposTomados();
++
++  if (!Number.isInteger(cupos) || cupos < 1 || cupos > maxPorPersona) {
++    return { campo: campoCupos, texto: `puedes apartar 1 o ${maxPorPersona} cupos.` };
+   }
+-  const yaTiene = cuposDe(nombre);
+-  if (yaTiene + cupos > CUPOS_POR_PERSONA) {
+-    return { campo: campoNombre, texto: `${nombre} ya tiene ${yaTiene} ${palabraCupos(yaTiene)} y el máximo es ${CUPOS_POR_PERSONA} por nombre.` };
++
++  if (totalTomados + cupos > maxPorPersona) {
++    return { campo: campoNombre, texto: `${nombre} ya tiene ${totalTomados} ${palabraCupos(totalTomados)} y el máximo es ${maxPorPersona} por nombre.` };
+   }
+-  const libres = CUPOS_TOTALES - cuposTomados();
++
+   if (cupos > libres) {
+     return { campo: campoCupos, texto: libres === 0 ? "ya no quedan cupos." : `solo quedan ${libres} cupos.` };
+   }
++
+   return null;
+ };
+ 

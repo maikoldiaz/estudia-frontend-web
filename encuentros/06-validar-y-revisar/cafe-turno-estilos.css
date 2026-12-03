@@ -1,0 +1,22 @@
+#lista-productos {
+  display: flexbox;
+  gap: 1rem;
+}
+
+.producto {
+  padding: 1rem;
+  border: 2px solid #a0643c;
+  margin-botom: 1rem;
+}
+
+.precio {
+  font-weight: bold;
+  color: #7a3e1d;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #4a2c1d;
+}

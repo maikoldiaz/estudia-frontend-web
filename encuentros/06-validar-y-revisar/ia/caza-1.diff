@@ -1,0 +1,22 @@
+--- cafe-reservas.js
++++ cafe-ia-pequeno.js
+@@ -77,13 +77,12 @@
+   return total;
+ };
+ 
+-const tazasDe = (nombre) => {
+-  let total = 0;
+-  for (const r of reservas) {
+-    if (r.nombre.toLowerCase() === nombre.toLowerCase()) total += r.tazas;
+-  }
+-  return total;
+-};
++const tazasDe = (nombre) => reservas.reduce((acumulador, reservaActual) => {
++    if (reservaActual.nombre.toLowerCase() === nombre.toLowerCase()) {
++        return acumulador + reservaActual.tazas;
++    }
++    return acumulador;
++}, 0);
+ 
+ const palabraTazas = (n) => (n === 1 ? "taza" : "tazas");
+ 

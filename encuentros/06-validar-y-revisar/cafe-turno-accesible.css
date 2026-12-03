@@ -1,0 +1,11 @@
+/* Ajustes de esta página sobre cafe.css */
+.precio-cata {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #c9b3a3;
+}
+
+.etiqueta {
+  display: block;
+  font-weight: bold;
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café La Ladera · Cata del sábado</title>
+  <link rel="stylesheet" href="cafe.css">
+  <script src="cata-ia-c.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Café La Ladera</h1>
+    <p>Café de especialidad · Barrio Belén · Todos los días, 8:00 a. m. a 8:00 p. m.</p>
+  </header>
+
+  <main>
+    <section id="cata">
+      <h2>Cata del sábado</h2>
+      <p>Cafés de Urrao en la barra, de 10:00 a. m. a 12:00 m. Ocho cupos, $45.000 por persona y máximo 2 cupos por nombre.</p>
+      <p id="cupos-libres"></p>
+      <form id="form-cata">
+        <label for="nombre">Tu nombre</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="off">
+        <label for="cupos">Cupos</label>
+        <input id="cupos" name="cupos" type="number" value="1">
+        <button type="submit">Apartar</button>
+      </form>
+      <p id="mensaje" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="apartados">
+      <h2>Cupos apartados</h2>
+      <ul id="lista-apartados"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Café La Ladera · Los cupos de esta página son un ensayo: quedan en tu navegador y no llegan al café.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+--- cafe-reservas.js
++++ sugerencia
+@@ -1,22 +1,43 @@
+ const validar = (nombre, tazas) => {
+-  if (nombre === "") {
+-    return { campo: campoNombre, texto: "escribe tu nombre para anotar la reserva." };
++  // 1. Validación de Nombre (Obligatorio)
++  if (nombre.trim() === "") {
++    return { campo: campoNombre, texto: "Debes escribir tu nombre para anotar la reserva." };
+   }
+-  if (!Number.isInteger(tazas) || tazas < 1 || tazas > TAZAS_POR_PERSONA) {
+-    return { campo: campoTazas, texto: `puedes reservar 1 o ${TAZAS_POR_PERSONA} tazas.` };
++
++  // 2. Validación de Tazas (Formato y Rango)
++  const tazasNum = Number(tazas);
++  if (!Number.isInteger(tazasNum) || tazasNum < 1 || tazasNum > TAZAS_POR_PERSONA) {
++    return { campo: campoTazas, texto: `Debes reservar entre 1 y ${TAZAS_POR_PERSONA} ${palabraTazas(TAZAS_POR_PERSONA)} tazas.` };
+   }
+-  const yaTiene = tazasDe(nombre);
+-  if (yaTiene + tazas > TAZAS_POR_PERSONA) {
+-    const puede = TAZAS_POR_PERSONA - yaTiene;
+-    const queHacer = puede > 0 ? `Puedes pedir ${puede} más.` : "Si es para otra persona, escribe su nombre.";
+-    return {
+-      campo: puede > 0 ? campoTazas : campoNombre,
+-      texto: `${nombre} ya tiene ${yaTiene} ${palabraTazas(yaTiene)} reservadas hoy y el máximo es ${TAZAS_POR_PERSONA} por persona. ${queHacer}`,
+-    };
++  
++  // Usamos el valor numérico validado para el resto de la lógica
++  const tazasValidas = tazasNum;
++
++  // 3. Validación de Límite por Persona (Superposición de reservas)
++  const tazasYaPersonales = tazasDe(nombre);
++  if (tazasYaPersonales + tazasValidas > TAZAS_POR_PERSONA) {
++    const puede = TAZAS_POR_PERSONA - tazasYaPersonales;
++    const mensajeBase = `${nombre} ya tiene ${tazasYaPersonales} ${palabraTazas(tazasYaPersonales)} reservadas hoy. El máximo es ${TAZAS_POR_PERSONA} por persona.`;
++    
++    if (puede > 0) {
++        return {
++            campo: campoTazas,
++            texto: `${mensajeBase} Solo puedes añadir ${puede} ${palabraTazas(puede)} más.`
++        };
++    } else {
++        return {
++            campo: campoNombre,
++            texto: `${mensajeBase} No puedes añadir más tazas con esta reserva. Si es para otra persona, cambia el nombre.`
++        };
++    }
+   }
+-  const libres = TAZAS_POR_DIA - tazasHoy();
+-  if (tazas > libres) {
+-    return { campo: campoTazas, texto: `hoy solo ${libres === 1 ? "queda" : "quedan"} ${libres} ${palabraTazas(libres)} con reserva.` };
++
++  // 4. Validación de Límite Diario (Disponibilidad total)
++  const libresDiarios = TAZAS_POR_DIA - tazasHoy();
++  if (tazasValidas > libresDiarios) {
++    return { campo: campoTazas, texto: `Hoy solo quedan ${libresDiarios === 1 ? "queda" : "quedan"} ${libresDiarios} ${palabraTazas(libresDiarios)} tazas disponibles para reserva.` };
+   }
++
++  // Si pasa todas las validaciones
+   return null;
+ };
